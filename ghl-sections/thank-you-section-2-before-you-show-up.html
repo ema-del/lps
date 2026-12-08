@@ -1,0 +1,197 @@
+<!--
+  ============================================================
+  PACOW (THANK YOU PAGE) - SECTION: BEFORE YOU SHOW UP
+  Dark void-black grid · 4 prep cards · "Show up if" / "Don't show
+  up if" · why we're selective · questions + LinkedIn CTA
+  Self-contained.
+  ============================================================
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  .pacow-bs {
+    --pc-purple:#7C3AFF; --pc-bg:#0A0A0F; --pc-white:#FDFBFF;
+    --pc-text-muted:rgba(253,251,255,0.6);
+    --pc-card:rgba(20,18,30,0.85); --pc-border:rgba(124,58,255,0.22);
+    --pc-font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    position:relative; width:100vw; max-width:100vw;
+    margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+    background-color:var(--pc-bg);
+    background-image:linear-gradient(to right,rgba(30,28,42,0.5) 1px,transparent 1px),linear-gradient(to bottom,rgba(30,28,42,0.5) 1px,transparent 1px);
+    background-size:36px 36px;
+    font-family:var(--pc-font); color:var(--pc-white); overflow:hidden; box-sizing:border-box;
+  }
+  .pacow-bs *,.pacow-bs *::before,.pacow-bs *::after{box-sizing:border-box;}
+  .pacow-bs::before{
+    content:''; position:absolute; top:-4%; left:50%; transform:translateX(-50%);
+    width:900px; height:520px;
+    background:radial-gradient(ellipse at center, rgba(124,58,255,0.13), transparent 65%);
+    pointer-events:none; z-index:0;
+  }
+  .pacow-bs__inner{position:relative; z-index:1; max-width:1000px; margin:0 auto; padding:64px 24px 0; text-align:center;}
+
+  .pacow-bs__eyebrow{display:inline-flex; align-items:center; gap:9px; margin-bottom:16px;}
+  .pacow-bs__dot{width:8px;height:8px;background:var(--pc-purple);border-radius:50%;animation:pacow-bs-pulse 2s ease-in-out infinite;}
+  @keyframes pacow-bs-pulse{0%{box-shadow:0 0 0 0 rgba(124,58,255,.6);}70%{box-shadow:0 0 0 7px rgba(124,58,255,0);}100%{box-shadow:0 0 0 0 rgba(124,58,255,0);}}
+  .pacow-bs__eyebrow span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pc-text-muted);}
+
+  .pacow-bs__headline{font-size:46px; line-height:1.12; font-weight:800; letter-spacing:-0.03em; margin:0 auto 16px; max-width:760px;}
+  .pacow-bs__hl{color:var(--pc-purple);}
+  .pacow-bs__sub{font-size:18px; line-height:1.6; color:var(--pc-text-muted); font-weight:500; max-width:640px; margin:0 auto 46px;}
+  .pacow-bs__sub b,.pacow-bs b{color:var(--pc-white); font-weight:700;}
+
+  /* prep cards */
+  .pacow-bs__grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; text-align:left;}
+  .pacow-bs__card{
+    display:flex; gap:16px; align-items:flex-start;
+    background:var(--pc-card); border:1px solid var(--pc-border); border-radius:18px; padding:22px 22px 24px;
+  }
+  .pacow-bs__num{
+    flex:0 0 32px; width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:700; color:var(--pc-white);
+    background:rgba(124,58,255,0.18); border:1px solid rgba(124,58,255,0.55);
+  }
+  .pacow-bs__card h3{margin:4px 0 8px; font-size:18px; line-height:1.3; font-weight:700; letter-spacing:-0.01em;}
+  .pacow-bs__card p{margin:0; font-size:15px; line-height:1.55; color:var(--pc-text-muted); font-weight:500;}
+
+  /* fit / not fit */
+  .pacow-bs__fit{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:34px; text-align:left;}
+  .pacow-bs__box{background:var(--pc-card); border:1px solid rgba(253,251,255,0.1); border-radius:18px; padding:26px 26px 28px;}
+  .pacow-bs__box--yes{
+    background:linear-gradient(160deg, rgba(124,58,255,0.16), rgba(20,18,30,0.9) 60%);
+    border-color:rgba(124,58,255,0.6);
+    box-shadow:0 0 50px rgba(124,58,255,0.18);
+  }
+  .pacow-bs__box-head{display:flex; align-items:center; gap:12px; margin-bottom:18px;}
+  .pacow-bs__box-head h3{margin:0; font-size:21px; font-weight:800; letter-spacing:-0.02em;}
+  .pacow-bs__icon{flex:0 0 30px; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+  .pacow-bs__icon svg{width:16px; height:16px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round;}
+  .pacow-bs__box--yes .pacow-bs__icon{background:var(--pc-purple); box-shadow:0 0 18px rgba(124,58,255,0.6);}
+  .pacow-bs__box--no .pacow-bs__icon{background:rgba(253,251,255,0.12);}
+  .pacow-bs__box--no .pacow-bs__icon svg{stroke:rgba(253,251,255,0.75);}
+
+  .pacow-bs__list{list-style:none; margin:0; padding:0;}
+  .pacow-bs__list li{position:relative; padding-left:20px; margin-bottom:14px; font-size:16px; line-height:1.5; color:var(--pc-text-muted); font-weight:500;}
+  .pacow-bs__list li:last-child{margin-bottom:0;}
+  .pacow-bs__list li::before{content:''; position:absolute; left:2px; top:9px; width:7px; height:7px; border-radius:50%;}
+  .pacow-bs__box--yes .pacow-bs__list li::before{background:var(--pc-purple);}
+  .pacow-bs__box--no .pacow-bs__list li::before{background:rgba(253,251,255,0.35);}
+
+  /* why selective */
+  .pacow-bs__why{
+    margin-top:22px; padding:18px 24px; border-radius:16px;
+    background:var(--pc-card); border:1px solid rgba(253,251,255,0.1);
+    font-size:15px; line-height:1.6; color:var(--pc-text-muted); font-weight:500;
+  }
+
+  /* questions */
+  .pacow-bs__q{padding:84px 0 80px;}
+  .pacow-bs__q h2{font-size:40px; line-height:1.15; font-weight:800; letter-spacing:-0.03em; margin:0 0 12px;}
+  .pacow-bs__q p{font-size:18px; line-height:1.6; color:var(--pc-text-muted); font-weight:500; margin:0 auto 30px; max-width:560px;}
+  .pacow-bs__btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:17px 34px; border-radius:999px; background:var(--pc-purple); color:#fff; text-decoration:none;
+    font-size:15px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+    box-shadow:0 0 0 6px rgba(124,58,255,0.2), 0 14px 40px rgba(124,58,255,0.45);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .pacow-bs__btn:hover{transform:translateY(-2px); box-shadow:0 0 0 8px rgba(124,58,255,0.25), 0 18px 50px rgba(124,58,255,0.55);}
+  .pacow-bs__btn svg{width:18px; height:18px; fill:#fff;}
+
+  @media (max-width:768px){
+    .pacow-bs{background-size:28px 28px;}
+    .pacow-bs__inner{padding:48px 18px 0;}
+    .pacow-bs__headline{font-size:30px;}
+    .pacow-bs__sub{font-size:15px; margin-bottom:34px;}
+    .pacow-bs__grid,.pacow-bs__fit{grid-template-columns:1fr; gap:14px;}
+    .pacow-bs__fit{margin-top:24px;}
+    .pacow-bs__card{padding:18px; gap:14px;}
+    .pacow-bs__card h3{font-size:16px;}
+    .pacow-bs__card p{font-size:14px;}
+    .pacow-bs__box{padding:22px 20px;}
+    .pacow-bs__box-head h3{font-size:19px;}
+    .pacow-bs__list li{font-size:15px;}
+    .pacow-bs__why{font-size:14px; padding:16px 18px;}
+    .pacow-bs__q{padding:64px 0 60px;}
+    .pacow-bs__q h2{font-size:30px;}
+    .pacow-bs__q p{font-size:15px;}
+    .pacow-bs__btn{font-size:14px; padding:15px 26px;}
+  }
+</style>
+
+<section class="pacow-bs">
+  <div class="pacow-bs__inner">
+    <div class="pacow-bs__eyebrow"><span class="pacow-bs__dot"></span><span>Step 4</span></div>
+    <h2 class="pacow-bs__headline">Before you <span class="pacow-bs__hl">show up</span></h2>
+    <p class="pacow-bs__sub">Read this properly. <b>It's the difference between a call that changes your business and a wasted one.</b></p>
+
+    <div class="pacow-bs__grid">
+      <div class="pacow-bs__card">
+        <span class="pacow-bs__num">1</span>
+        <div>
+          <h3>Block 20 minutes</h3>
+          <p><b>Be on time.</b> We start and end on time, every call.</p>
+        </div>
+      </div>
+      <div class="pacow-bs__card">
+        <span class="pacow-bs__num">2</span>
+        <div>
+          <h3>Join from a quiet space, on a laptop</h3>
+          <p><b>Camera on, strong wifi.</b> No driving, no walking, no phone. We'll look at your numbers together.</p>
+        </div>
+      </div>
+      <div class="pacow-bs__card">
+        <span class="pacow-bs__num">3</span>
+        <div>
+          <h3>Know your numbers</h3>
+          <p>Your <b>monthly revenue, offer price, daily ad spend</b> (if any) and your <b>revenue goal for the next 90 days</b>.</p>
+        </div>
+      </div>
+      <div class="pacow-bs__card">
+        <span class="pacow-bs__num">4</span>
+        <div>
+          <h3>Watch the videos above</h3>
+          <p><b>Don't show up cold.</b> The call is way more useful when you already know how the system works.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pacow-bs__fit">
+      <div class="pacow-bs__box pacow-bs__box--yes">
+        <div class="pacow-bs__box-head">
+          <span class="pacow-bs__icon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3>Show up if...</h3>
+        </div>
+        <ul class="pacow-bs__list">
+          <li>You want to <b>grow consistently</b>, not hope referrals show up</li>
+          <li>You're <b>coachable</b> and willing to <b>do the work</b></li>
+          <li>You're <b>decisive</b>: you can say yes or no on the call</li>
+        </ul>
+      </div>
+      <div class="pacow-bs__box pacow-bs__box--no">
+        <div class="pacow-bs__box-head">
+          <span class="pacow-bs__icon"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span>
+          <h3>Don't show up if...</h3>
+        </div>
+        <ul class="pacow-bs__list">
+          <li>You want a <b>quick fix</b> or a done-for-you system</li>
+          <li>You're not ready to <b>invest in your business</b></li>
+          <li>You're <b>just exploring</b> with no plan to move forward</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pacow-bs__why">
+      <b>Why we're selective:</b> this call is about you and your business. We only work with people we're confident we can get results for.
+    </div>
+
+    <div class="pacow-bs__q">
+      <h2>Still have <span class="pacow-bs__hl">questions?</span></h2>
+      <p>Message me on LinkedIn before the call and I'll get back to you.</p>
+      <a class="pacow-bs__btn" href="https://www.linkedin.com/in/viktorija-zykas/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
+        Message me on LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
