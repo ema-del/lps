@@ -1,0 +1,426 @@
+<!--
+  ============================================================
+  PACOW - TESTIMONIALS PAGE (full page, no buttons) · Dec 8
+  Sections: Hero + stats · Video testimonials (1 featured + 4) ·
+            Written reviews (all shown in full) · Screenshot wall (click to enlarge, arrows/swipe to browse) ·
+            Sneak peek (2 Loom videos: coaching + Skool content)
+
+  ADD A SCREENSHOT: copy one .pacow-tp__shot line inside .pacow-tp__shots and paste
+  the GHL file URL into both data-full and src.
+  ADD A REVIEW: copy one .pacow-tp__review block inside .pacow-tp__reviews.
+  ============================================================
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  .pacow-tp{
+    --p:#7C3AFF; --bg:#0A0A0F; --w:#FDFBFF; --gold:#F5B544; --ink:#14121C;
+    --muted:rgba(253,251,255,0.58); --line:rgba(253,251,255,0.10);
+    position:relative; width:100vw; max-width:100vw;
+    margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+    background-color:var(--bg);
+    background-image:linear-gradient(to right,rgba(30,28,42,0.5) 1px,transparent 1px),linear-gradient(to bottom,rgba(30,28,42,0.5) 1px,transparent 1px);
+    background-size:36px 36px;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; color:var(--w);
+    overflow:hidden; box-sizing:border-box; -webkit-font-smoothing:antialiased;
+  }
+  .pacow-tp *,.pacow-tp *::before,.pacow-tp *::after{box-sizing:border-box;}
+  .pacow-tp::before{
+    content:''; position:absolute; top:-140px; left:50%; transform:translateX(-50%);
+    width:1000px; height:640px; pointer-events:none; z-index:0;
+    background:radial-gradient(ellipse at center, rgba(124,58,255,0.20), transparent 65%);
+  }
+  .pacow-tp__inner{position:relative; z-index:1; max-width:1160px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Hero ---------- */
+  .pacow-tp__hero{text-align:center; padding:96px 0 72px;}
+  .pacow-tp__eyebrow{display:inline-flex; align-items:center; gap:9px; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:rgba(253,251,255,0.03); margin-bottom:22px;}
+  .pacow-tp__dot{width:8px;height:8px;background:var(--p);border-radius:50%;animation:pacow-tp-pulse 2s ease-in-out infinite;}
+  @keyframes pacow-tp-pulse{0%{box-shadow:0 0 0 0 rgba(124,58,255,.6);}70%{box-shadow:0 0 0 7px rgba(124,58,255,0);}100%{box-shadow:0 0 0 0 rgba(124,58,255,0);}}
+  .pacow-tp__eyebrow span:last-child{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+  .pacow-tp__h1{font-size:60px; line-height:1.04; font-weight:800; letter-spacing:-0.035em; margin:0 auto 20px; max-width:860px;}
+  .pacow-tp__h1 em{font-style:normal; color:var(--p);}
+  .pacow-tp__lead{font-size:18px; line-height:1.55; color:var(--muted); max-width:600px; margin:0 auto 52px;}
+  .pacow-tp__stats{display:grid; grid-template-columns:repeat(3,1fr); max-width:780px; margin:0 auto; border:1px solid var(--line); border-radius:18px; background:rgba(253,251,255,0.03); backdrop-filter:blur(6px);}
+  .pacow-tp__stat{padding:24px 16px;}
+  .pacow-tp__stat + .pacow-tp__stat{border-left:1px solid var(--line);}
+  .pacow-tp__stat b{display:block; font-size:32px; font-weight:800; letter-spacing:-0.03em; line-height:1.1;}
+  .pacow-tp__stat span{font-size:13.5px; color:var(--muted);}
+  .pacow-tp__stat .pacow-tp__stars{justify-content:center; font-size:22px; margin:4px 0 4px; line-height:1.1;}
+
+  /* ---------- Section heads ---------- */
+  .pacow-tp__sec{padding:56px 0;}
+  .pacow-tp__head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:30px; padding-bottom:18px; border-bottom:1px solid var(--line);}
+  .pacow-tp__kicker{font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--p); margin-bottom:8px;}
+  .pacow-tp__h2{font-size:36px; font-weight:800; letter-spacing:-0.03em; margin:0; line-height:1.1;}
+  .pacow-tp__note{font-size:14.5px; color:var(--muted); max-width:340px; text-align:right; margin:0;}
+
+  /* ---------- Shared bits ---------- */
+  .pacow-tp__stars{display:flex; gap:1px; color:var(--gold); font-size:16px; letter-spacing:1px; line-height:1;}
+  .pacow-tp__avatar{width:42px;height:42px;border-radius:50%;flex:0 0 42px;background:linear-gradient(135deg,var(--p),#4a1fb0);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;overflow:hidden;}
+  .pacow-tp__avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .pacow-tp__name{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.25;}
+  .pacow-tp__role{font-size:12.5px;color:rgba(20,18,28,0.55);}
+  .pacow-tp__person{display:flex; align-items:center; gap:12px;}
+
+  /* ---------- Videos ---------- */
+  .pacow-tp__videos{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .pacow-tp__vcard{background:var(--w); border-radius:18px; overflow:hidden; box-shadow:0 16px 44px rgba(0,0,0,0.35); display:flex; flex-direction:column;}
+  .pacow-tp__vcard--feature{grid-column:1 / -1; display:grid; grid-template-columns:1.55fr 1fr;}
+  .pacow-tp__video{position:relative; aspect-ratio:16/9; background:#15131d; overflow:hidden;}
+  .pacow-tp__video iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .pacow-tp__video wistia-player{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .pacow-tp__vmeta{padding:20px 22px 22px; display:flex; flex-direction:column; gap:10px;}
+  .pacow-tp__vresult{font-size:20px; font-weight:800; letter-spacing:-0.02em; color:var(--p); line-height:1.2;}
+  .pacow-tp__vcard--feature .pacow-tp__vmeta{padding:36px 34px; justify-content:center; gap:16px;}
+  .pacow-tp__vcard--feature .pacow-tp__vresult{font-size:34px; line-height:1.08; letter-spacing:-0.03em;}
+  .pacow-tp__vquote{font-size:15.5px; line-height:1.55; color:rgba(20,18,28,0.78); margin:0;}
+
+  /* ---------- Written reviews (masonry) ---------- */
+  .pacow-tp__reviews{columns:3; column-gap:20px;}
+  .pacow-tp__review{break-inside:avoid; margin:0 0 20px; background:var(--w); border-radius:18px; padding:26px 26px 24px; box-shadow:0 16px 44px rgba(0,0,0,0.35); position:relative;}
+  .pacow-tp__review-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .pacow-tp__tp{display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; color:#191919;}
+  .pacow-tp__tp i{font-style:normal; color:#00B67A; font-size:14px; line-height:1;}
+  .pacow-tp__rtitle{font-size:18px; font-weight:800; letter-spacing:-0.015em; color:var(--p); margin:0 0 10px; line-height:1.25;}
+  .pacow-tp__rtext{font-size:14.5px; line-height:1.6; color:rgba(20,18,28,0.82); margin:0 0 20px;}
+  .pacow-tp__rtext p{margin:0 0 10px;}
+  .pacow-tp__rtext p:last-child{margin:0;}
+
+  /* ---------- Screenshot wall (masonry, scroll down through it) ---------- */
+  .pacow-tp__shots{columns:4; column-gap:16px;}
+  .pacow-tp__shot{break-inside:avoid; margin:0 0 16px; border-radius:14px; overflow:hidden; background:#15131d; box-shadow:0 14px 36px rgba(0,0,0,0.4); cursor:zoom-in; transition:transform .2s ease, box-shadow .2s ease;}
+  .pacow-tp__shot:hover{transform:translateY(-4px); box-shadow:0 20px 48px rgba(124,58,255,0.30);}
+  .pacow-tp__shot img{width:100%; height:auto; display:block;}
+
+  .pacow-tp__end{height:72px;}
+
+  /* ---------- Lightbox (click anywhere or Esc to close) ---------- */
+  .pacow-tp__lb{display:none; position:fixed; inset:0; z-index:9999; background:rgba(6,5,10,0.94); align-items:center; justify-content:center; padding:32px; cursor:zoom-out;}
+  .pacow-tp__lb.on{display:flex;}
+  .pacow-tp__lb img{max-width:84vw; max-height:86vh; border-radius:14px; box-shadow:0 24px 70px rgba(0,0,0,0.6); cursor:default; user-select:none; -webkit-user-drag:none;}
+  .pacow-tp__lb-nav{position:absolute; top:50%; transform:translateY(-50%); width:52px; height:52px; border-radius:50%; border:1px solid rgba(253,251,255,0.18); background:rgba(253,251,255,0.08); color:#FDFBFF; font:400 30px/1 'Inter',sans-serif; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .2s ease; padding:0 0 3px;}
+  .pacow-tp__lb-nav:hover{background:#7C3AFF; border-color:#7C3AFF;}
+  .pacow-tp__lb-prev{left:24px;}
+  .pacow-tp__lb-next{right:24px;}
+  .pacow-tp__lb-count{position:absolute; bottom:22px; left:50%; transform:translateX(-50%); font:600 13px/1 'Inter',sans-serif; color:rgba(253,251,255,0.6); letter-spacing:.06em;}
+  @media (max-width:768px){
+    .pacow-tp__lb{padding:16px;}
+    .pacow-tp__lb img{max-width:94vw; max-height:78vh;}
+    .pacow-tp__lb-nav{top:auto; bottom:14px; transform:none; width:44px; height:44px; font-size:26px;}
+    .pacow-tp__lb-prev{left:calc(50% - 110px);}
+    .pacow-tp__lb-next{right:calc(50% - 110px);}
+    .pacow-tp__lb-count{bottom:29px;}
+  }
+
+  @media (max-width:1000px){
+    .pacow-tp__reviews{columns:2;}
+    .pacow-tp__shots{columns:3;}
+    .pacow-tp__vcard--feature{grid-template-columns:1fr;}
+    .pacow-tp__vcard--feature .pacow-tp__vmeta{padding:24px 24px 26px;}
+    .pacow-tp__vcard--feature .pacow-tp__vresult{font-size:26px;}
+  }
+  @media (max-width:768px){
+    .pacow-tp{background-size:28px 28px;}
+    .pacow-tp__inner{padding:0 16px;}
+    .pacow-tp__hero{padding:64px 0 44px;}
+    .pacow-tp__h1{font-size:36px;}
+    .pacow-tp__lead{font-size:16px; margin-bottom:36px;}
+    .pacow-tp__stats{grid-template-columns:1fr;}
+    .pacow-tp__stat + .pacow-tp__stat{border-left:0; border-top:1px solid var(--line);}
+    .pacow-tp__stat{padding:18px 12px;}
+    .pacow-tp__stat b{font-size:28px;}
+    .pacow-tp__sec{padding:40px 0;}
+    .pacow-tp__head{flex-direction:column; align-items:flex-start; gap:8px;}
+    .pacow-tp__note{text-align:left;}
+    .pacow-tp__h2{font-size:28px;}
+    .pacow-tp__videos{grid-template-columns:1fr;}
+    .pacow-tp__shots{columns:2; column-gap:12px;}
+    .pacow-tp__shot{margin-bottom:12px;}
+  }
+  @media (max-width:600px){ .pacow-tp__reviews{columns:1;} }
+</style>
+
+<script src="https://fast.wistia.com/player.js" async></script>
+
+<section class="pacow-tp">
+  <div class="pacow-tp__inner">
+
+    <!-- ===== HERO ===== -->
+    <header class="pacow-tp__hero">
+      <div class="pacow-tp__eyebrow"><span class="pacow-tp__dot"></span><span>Client results</span></div>
+      <h1 class="pacow-tp__h1">Education businesses scaling with Meta ads. <em>In their own words.</em></h1>
+      <p class="pacow-tp__lead">Tutoring companies, language schools, bootcamps and course creators. Here's what happened after they started working with us.</p>
+      <div class="pacow-tp__stats">
+        <div class="pacow-tp__stat"><b>$5M+</b><span>Revenue generated for clients</span></div>
+        <div class="pacow-tp__stat"><b>45+</b><span>Education brands</span></div>
+        <div class="pacow-tp__stat"><div class="pacow-tp__stars">★★★★★</div><span>Rated on Trustpilot</span></div>
+      </div>
+    </header>
+
+    <!-- ===== VIDEOS ===== -->
+    <section class="pacow-tp__sec">
+      <div class="pacow-tp__head">
+        <div><div class="pacow-tp__kicker">Video testimonials</div><h2 class="pacow-tp__h2">Hear it from them</h2></div>
+        <p class="pacow-tp__note">Unscripted calls with founders and teams we've worked with.</p>
+      </div>
+
+      <div class="pacow-tp__videos">
+        <!-- FEATURED: Sarah -->
+        <div class="pacow-tp__vcard pacow-tp__vcard--feature">
+          <div class="pacow-tp__video"><iframe loading="lazy" src="https://www.youtube.com/embed/PejXXEeKzrI?modestbranding=1&amp;rel=0&amp;iv_load_policy=3" title="Sarah Mack testimonial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="pacow-tp__vmeta">
+            <div class="pacow-tp__stars">★★★★★</div>
+            <div class="pacow-tp__vresult">$250,000 added in 60 days</div>
+            <p class="pacow-tp__vquote">"Pacow was the difference between going completely broke and having to leave the country I've lived in for 14 years, and the life I have now."</p>
+            <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b7b7fe5a8e31fba271.jpg" loading="lazy" alt="Sarah Mack"></div><div><div class="pacow-tp__name">Sarah Mack</div><div class="pacow-tp__role">CEO @ SeoulQuest</div></div></div>
+          </div>
+        </div>
+
+        <!-- Julian -->
+        <div class="pacow-tp__vcard">
+          <div class="pacow-tp__video"><iframe loading="lazy" src="https://www.youtube.com/embed/s5FM0bMAmPE?modestbranding=1&amp;rel=0&amp;iv_load_policy=3" title="Julian Millidge testimonial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="pacow-tp__vmeta">
+            <div class="pacow-tp__vresult">$71,000 added from a $4K ad budget</div>
+            <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b519a8766aea4ff27c.jpg" loading="lazy" alt="Julian Millidge"></div><div><div class="pacow-tp__name">Julian Millidge</div><div class="pacow-tp__role">CEO @ Englisher</div></div></div>
+          </div>
+        </div>
+
+        <!-- Alex -->
+        <div class="pacow-tp__vcard">
+          <div class="pacow-tp__video"><iframe loading="lazy" src="https://www.youtube.com/embed/J_ZQYGPQFJc?modestbranding=1&amp;rel=0&amp;iv_load_policy=3" title="Alex Willson testimonial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="pacow-tp__vmeta">
+            <div class="pacow-tp__vresult">$170,000 added in 3 months</div>
+            <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a679a949b2aff3b75af507e.png" loading="lazy" alt="Alex Willson"></div><div><div class="pacow-tp__name">Alex Willson</div><div class="pacow-tp__role">Founder @ Lingua Verna</div></div></div>
+          </div>
+        </div>
+
+        <!-- Eric (Wistia) -->
+        <div class="pacow-tp__vcard">
+          <div class="pacow-tp__video"><script src="https://fast.wistia.com/embed/caq0twzagk.js" async type="module"></script><wistia-player media-id="caq0twzagk" aspect="1.7777777777777777"></wistia-player></div>
+          <div class="pacow-tp__vmeta">
+            <div class="pacow-tp__vresult">17 booked calls in 30 days</div>
+            <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b59eb8e1b1cc2a6d45.jpg" loading="lazy" alt="Eric R."></div><div><div class="pacow-tp__name">Eric R.</div><div class="pacow-tp__role">CEO @ Rath Tutoring</div></div></div>
+          </div>
+        </div>
+
+        <!-- Eva (Wistia) -->
+        <div class="pacow-tp__vcard">
+          <div class="pacow-tp__video"><script src="https://fast.wistia.com/embed/7p62yapxvr.js" async type="module"></script><wistia-player media-id="7p62yapxvr" aspect="1.7777777777777777"></wistia-player></div>
+          <div class="pacow-tp__vmeta">
+            <div class="pacow-tp__vresult">35% increase in lead quality</div>
+            <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b5d5a8878e0a9f29e8.jpg" loading="lazy" alt="Eva V."></div><div><div class="pacow-tp__name">Eva V.</div><div class="pacow-tp__role">Comms @ IMB School</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SNEAK PEEK ===== -->
+    <section class="pacow-tp__sec">
+      <div class="pacow-tp__head">
+        <div><div class="pacow-tp__kicker">What you get</div><h2 class="pacow-tp__h2">A sneak peek inside</h2></div>
+        <p class="pacow-tp__note">A quick look at the coaching and training you'll have access to.</p>
+      </div>
+
+      <div class="pacow-tp__videos">
+        <div class="pacow-tp__vcard">
+          <div class="pacow-tp__video"><iframe loading="lazy" src="https://www.loom.com/embed/b9aa6cd6d3d4477c8988908e02437507" title="1:1 coaching with our ads coach" allowfullscreen></iframe></div>
+          <div class="pacow-tp__vmeta">
+            <div class="pacow-tp__vresult">1:1 coaching with our ads coach</div>
+            <p class="pacow-tp__vquote">A look inside a real coaching session with Ema, our ads coach - the kind of 1:1 support you get as a client.</p>
+          </div>
+        </div>
+
+        <div class="pacow-tp__vcard">
+          <div class="pacow-tp__video"><iframe loading="lazy" src="https://www.loom.com/embed/fafc12b1b1384eb0a5cea2f7a55b36eb" title="Skool training sneak peek" allowfullscreen></iframe></div>
+          <div class="pacow-tp__vmeta">
+            <div class="pacow-tp__vresult">Inside our Skool training</div>
+            <p class="pacow-tp__vquote">A sneak peek of the training library inside Skool - exactly how we teach clients to create high-converting ads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WRITTEN REVIEWS ===== -->
+    <section class="pacow-tp__sec">
+      <div class="pacow-tp__head">
+        <div><div class="pacow-tp__kicker">Reviews</div><h2 class="pacow-tp__h2">In their own words</h2></div>
+        <p class="pacow-tp__note">Unedited reviews from Trustpilot and client feedback.</p>
+      </div>
+
+      <div class="pacow-tp__reviews">
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div><div class="pacow-tp__tp"><i>★</i>Trustpilot</div></div>
+          <h3 class="pacow-tp__rtitle">If I could give them ten stars I would</h3>
+          <div class="pacow-tp__rtext"><p>"If I could give them ten stars, I would. Literally, choosing Pacow was the best decision I've ever made for my business and my life. One year ago today, I was at the lowest point of my whole life, running out of money and trying to figure out how to keep the business I adore going while also feeding myself. This past year, Pacow made me over $230k and solved all of my problems. Their team is incredible, and I felt so cared for every step of the way. And boy oh boy, do they DELIVER RESULTS!!!! Pacow was the difference between going completely broke and having to leave the country I've lived in for 14 years, and the life I have now: I take cooking classes for fun, get a million times more work done, and book calls with $15k to $20k clients while I sleep. I can't say thank you to Pacow enough, but still: thank you, thank you, thank you! I recommend them to all my friends who work in education."</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b7b7fe5a8e31fba271.jpg" loading="lazy" alt="Sarah Mack"></div><div><div class="pacow-tp__name">Sarah Mack</div><div class="pacow-tp__role">CEO @ SeoulQuest</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div></div>
+          <h3 class="pacow-tp__rtitle">30+ booked calls in 60 days</h3>
+          <div class="pacow-tp__rtext"><p>"Pacow Media nailed lead gen from day one. The ads were sharp, on-brand, and genuinely felt like our own voice - while actually converting. Best agency experience I've had."</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b688106326194fac69.png" loading="lazy" alt="Cole N."></div><div><div class="pacow-tp__name">Cole N.</div><div class="pacow-tp__role">COO @ Examkrackers</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div><div class="pacow-tp__tp"><i>★</i>Trustpilot</div></div>
+          <h3 class="pacow-tp__rtitle">Paid back my investment in 7 days. Pacow is INCREDIBLE!</h3>
+          <div class="pacow-tp__rtext"><p>"The team at Pacow is INCREDIBLE. I literally earned my investment back in 7 days. They were so professional, so responsive, and I loved that they took the time to understand MY business and MY needs. Their approach felt so custom. Some more details on my experience are below, but this team is amazing. I wish I could give more than 5 stars!</p><p>Some background: I run a live online Arabic program for adults. Before Pacow, I'd worked with other agencies that handed me cookie-cutter funnels and generic ad copy that could've been for any business. Nobody took the time to actually understand what I sell or what needed to be unique about the messaging.</p><p>Pacow was the opposite. They learned the product, studied my audience, and built a funnel that fits the way my business actually works. The result was that I paid back my entire investment within the first 7 days of going live, and the funnel has continued to improve from there.</p><p>What stands out most is how responsive they are. My Google Chat with them feels like talking to co-founders, not contractors. I often get thoughtful replies in just minutes. They're in the trenches with me on funnel performance, automations, tweaking ad creative, and so much more. They even pushed back on my pricing (told me to raise it), and they were right!</p><p>If you want a team that treats your business like their own, these are your people!"</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a679a949b2aff3b75af507e.png" loading="lazy" alt="Alex Willson"></div><div><div class="pacow-tp__name">Alex Willson</div><div class="pacow-tp__role">Founder @ Lingua Verna</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div></div>
+          <h3 class="pacow-tp__rtitle">For each $1 → $6 return</h3>
+          <div class="pacow-tp__rtext"><p>"As an early-stage founder, Pacow Media was a game-changer. In just 2 weeks, campaigns were live - and they built the full funnel too: ads, CRM, nurture flows, and automation. End-to-end support that let us test, learn, and grow fast."</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b59eb8e1b1cc2a6d31.png" loading="lazy" alt="Jonjo W."></div><div><div class="pacow-tp__name">Jonjo W.</div><div class="pacow-tp__role">CEO @ Sankakoo Coding Bootcamp</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div><div class="pacow-tp__tp"><i>★</i>Trustpilot</div></div>
+          <h3 class="pacow-tp__rtitle">The real deal</h3>
+          <div class="pacow-tp__rtext"><p>"I had a fabulous experience with Pacow Media, I have worked with similar agencies in the past that generate leads, but this experience was different. From the ground up Vicky and Ema really showed their passion for the industry and also showed they care about me as their client by going above and beyond in focusing on what my company is about and how they can obtain the results im after.</p><p>Long story short, their system worked, they built it from the ground up and also showed me how I can build it myself and duplicate their method for the future of when I want to do it myself. I am so confident in making the system, they showed me work.</p><p>To give you an idea of what happened, they made a video ad for my PGCE Course, they then built a funnel leading to my calendly, then the students would book the meeting to chat more. I had 213 leads generated within the first week and 37 of those booked a call. It came to the point where I had to hire 2 members of staff to solely just take meetings to sell.</p><p>Thanks so much!"</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b519a8766aea4ff27c.jpg" loading="lazy" alt="Julian Millidge"></div><div><div class="pacow-tp__name">Julian Millidge</div><div class="pacow-tp__role">CEO @ Englisher</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div></div>
+          <h3 class="pacow-tp__rtitle">44% decrease in cost-per-lead</h3>
+          <div class="pacow-tp__rtext"><p>"Pacow Media has been key to scaling our marketing. Ema and Viktorija combine sharp strategy, strong creatives, and data-driven execution - improving lead quality, optimizing campaigns, and driving real results."</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b5a5647acc133e7982.png" loading="lazy" alt="Gent U."></div><div><div class="pacow-tp__name">Gent U.</div><div class="pacow-tp__role">CMO &amp; Co-Founder @ StudiesIn</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div><div class="pacow-tp__tp"><i>★</i>Trustpilot</div></div>
+          <h3 class="pacow-tp__rtitle">I really appreciated working with Pacow</h3>
+          <div class="pacow-tp__rtext"><p>"I really appreciated working with Pacow and the ads funnel they create for me. Setting up a funnel like that wouldn't have been in my wheelhouse to do on my own, and I consider myself decently tech literate and savvy.</p><p>First, the ads they created were very effective. I had worked with a marketing agency in the past that delivered nothing. With Pacow I easily made back my investment by at least 2x. I'd track how many leads came from the ads and learned that almost as many people, if not more, actually saw the ads, became intrigued and then contacted me through my website. All in all: more attention, more leads, more sales.</p><p>I also liked the sales coaching Viktorija offered. It was different than the way I normally close sales but it was really helpful to try an alternative approach, see it work and then innovate my own style.</p><p>Before Pacow, business was trending downward as AI had disrupted the way customers normally found us. After Pacow, we've reversed the trend and are now beating last year's month-by-month sales figures.</p><p>One of the things that can be easy to overlook is how much thought went into the back end process that Viktorija and Ema have set up. I tinkered around in GoHighLevel (another system I never would've thought to use) and really love the touch points and nurturing system to warm up leads.</p><p>All in all, a very thoughtful process and a very happy client. Thank you Pacow!</p><p>Communication was great. Ads were effective and I still run them. I loved that I was taught how to do it in house once they made a plug and play system for me.</p><p>Viktorija and Ema are my heroes. They're deeply invested in the business they've built and their passion truly shows in all they do."</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar">DR</div><div><div class="pacow-tp__name">David Reynaldo</div><div class="pacow-tp__role">College Zoom</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div></div>
+          <h3 class="pacow-tp__rtitle">35% increase in lead quality</h3>
+          <div class="pacow-tp__rtext"><p>"Pacow Media has been an incredible partner - professional, proactive, and committed. Ema and Viktorija bring smart ideas, drive results, and make everything seamless."</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a6799b5cf7bd6509be217a7.jpg" loading="lazy" alt="Eulalia R."></div><div><div class="pacow-tp__name">Eulalia R.</div><div class="pacow-tp__role">Executive Director @ IMB School</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div><div class="pacow-tp__tp"><i>★</i>Trustpilot</div></div>
+          <h3 class="pacow-tp__rtitle">Ema and Viktorija were so helpful</h3>
+          <div class="pacow-tp__rtext"><p>"Ema and Viktorija were so helpful throughout the whole process, from setting up the funnel to helping us make advertising materials to sales coaching. Their skills and wisdom helped us achieve in just a few months what would have taken us forever to figure out ourselves. Highly recommend working with Pacow if you want to see ROI!"</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a679a94881063261950ae69.png" loading="lazy" alt="Anna Chen Teunis"></div><div><div class="pacow-tp__name">Anna Chen Teunis</div><div class="pacow-tp__role">Co-Founder @ Sigma Education</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div><div class="pacow-tp__tp"><i>★</i>Trustpilot</div></div>
+          <h3 class="pacow-tp__rtitle">So much value from just 1 module</h3>
+          <div class="pacow-tp__rtext"><p>"Before working with Pacow Media, I had no clue what to do with Ads, as I had just started running them.</p><p>They weren't working well, and I was getting a lot of unqualified people and no-shows.</p><p>I didn't know what was going on, but after the training, I realised I'd made quite a few mistakes.</p><p>Pacow gave me so many frameworks that I've been able to implement, and I've gained a much deeper understanding from just 1 module.</p><p>I'm really impressed by the level of detail and effort they put into helping me with this. So much value."</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar">CM</div><div><div class="pacow-tp__name">Chester Maglo</div><div class="pacow-tp__role">United Kingdom</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div><div class="pacow-tp__tp"><i>★</i>Trustpilot</div></div>
+          <h3 class="pacow-tp__rtitle">Great experience with Pacow</h3>
+          <div class="pacow-tp__rtext"><p>"Ema and Viktorija were great to work with throughout this process. They made the ad creation, strategy, and execution processes easy to understand and complete. The ads led to significant bookings for consultations with families who were very strong candidates. I would recommend PACOW to anyone looking to dive into digital advertising."</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a679a94cf7bd6509be2dc3f.jpg" loading="lazy" alt="Joe"></div><div><div class="pacow-tp__name">Joe</div><div class="pacow-tp__role">Founder @ Slater Advising</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div><div class="pacow-tp__tp"><i>★</i>Trustpilot</div></div>
+          <h3 class="pacow-tp__rtitle">Data-tracked insights every week</h3>
+          <div class="pacow-tp__rtext"><p>"Pacow Media is very easy to work with due to highly responsive and collaborative owners/employees. Each week was filled with data-tracked insights and personalized recommendations on the ad campaign. If you seek personalized touch, Pacow Media is the marketing agency for you!"</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_96/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a679a9457fcdd70c2f0c69d.jpg" loading="lazy" alt="Mo Kaushal"></div><div><div class="pacow-tp__name">Mo Kaushal</div><div class="pacow-tp__role">Founder @ MK Elite Tutoring</div></div></div>
+        </div>
+
+        <div class="pacow-tp__review">
+          <div class="pacow-tp__review-top"><div class="pacow-tp__stars">★★★★★</div><div class="pacow-tp__tp"><i>★</i>Trustpilot</div></div>
+          <h3 class="pacow-tp__rtitle">Great results and professional service</h3>
+          <div class="pacow-tp__rtext"><p>"It was a tremendous experience working with Pacow Media. They delivered exceptional results and helped increase student enrolment. Highly recommended!"</p></div>
+          <div class="pacow-tp__person"><div class="pacow-tp__avatar">TM</div><div><div class="pacow-tp__name">Talha Maqsood</div><div class="pacow-tp__role">United States</div></div></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SCREENSHOT WALL ===== -->
+    <section class="pacow-tp__sec">
+      <div class="pacow-tp__head">
+        <div><div class="pacow-tp__kicker">Straight from the inbox</div><h2 class="pacow-tp__h2">Messages we get every week</h2></div>
+        <p class="pacow-tp__note">Real DMs, texts and Slack messages from clients. Tap any one to read it full size.</p>
+      </div>
+
+      <div class="pacow-tp__shots">
+        <div class="pacow-tp__shot" data-full="https://files.leadconnectorhq.com/file/6b1703f469ff568166590c5b/01-ascentia-first-sale-made.png"><img src="https://files.leadconnectorhq.com/file/6b1703f469ff568166590c5b/01-ascentia-first-sale-made.png" loading="lazy" alt="Uzair: first sale made"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1dfb06386ede4dd566.jpg"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1dfb06386ede4dd566.jpg" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="https://files.leadconnectorhq.com/file/6b1703f422237a1da618428a/04-david-college-zoom-9-280-from-pacow-ads.png"><img src="https://files.leadconnectorhq.com/file/6b1703f422237a1da618428a/04-david-college-zoom-9-280-from-pacow-ads.png" loading="lazy" alt="David: $9,280 from Pacow ads"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1cb7fe5a8e3128f6d6.png"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1cb7fe5a8e3128f6d6.png" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="https://files.leadconnectorhq.com/file/6b1703f769515241452fb6e5/08-percee-5k-roi-2-05-in-30-days.png"><img src="https://files.leadconnectorhq.com/file/6b1703f769515241452fb6e5/08-percee-5k-roi-2-05-in-30-days.png" loading="lazy" alt="PerCee: $5k+ at 2.05 ROI in 30 days"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1cb7fe5a8e3128f6e0.png"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1cb7fe5a8e3128f6e0.png" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="https://files.leadconnectorhq.com/file/6b1703f422237a1da6184284/06-scott-north-ave-7-454-from-ads.png"><img src="https://files.leadconnectorhq.com/file/6b1703f422237a1da6184284/06-scott-north-ave-7-454-from-ads.png" loading="lazy" alt="Scott: $7,454 collected from ads"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1bcf7bd6509b0fa89b.png"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1bcf7bd6509b0fa89b.png" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="https://files.leadconnectorhq.com/file/6b1703f406bffa16e6bfe2be/03-ascentia-1st-meeting-booked.png"><img src="https://files.leadconnectorhq.com/file/6b1703f406bffa16e6bfe2be/03-ascentia-1st-meeting-booked.png" loading="lazy" alt="Uzair: first meeting booked from ads"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1bb7fe5a8e3128f6c8.png"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1bb7fe5a8e3128f6c8.png" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="https://files.leadconnectorhq.com/file/6b1703f74a57e541e9bf15b0/07-alex-cpb-79-roi-5-53-running-his-own-ads.png"><img src="https://files.leadconnectorhq.com/file/6b1703f74a57e541e9bf15b0/07-alex-cpb-79-roi-5-53-running-his-own-ads.png" loading="lazy" alt="Alex: $79 cost per booked call, 5.53 ROI"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1b9b2aff3b75d9a8ba.png"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1b9b2aff3b75d9a8ba.png" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="https://files.leadconnectorhq.com/file/6b1703f84a57e541e9bf15d4/09-kerri-lna-2750-sale.png"><img src="https://files.leadconnectorhq.com/file/6b1703f84a57e541e9bf15d4/09-kerri-lna-2750-sale.png" loading="lazy" alt="Kerri: $2,750 sale"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1bcf7bd6509b0fa88a.png"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1bcf7bd6509b0fa88a.png" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="https://files.leadconnectorhq.com/file/6b1703f4528fa05d5291e13d/02-ascentia-sales-2-4-closed-full-payment.png"><img src="https://files.leadconnectorhq.com/file/6b1703f4528fa05d5291e13d/02-ascentia-sales-2-4-closed-full-payment.png" loading="lazy" alt="Uzair: sale 2 from ads, full payment"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1afb06386ede4dd50e.jpg"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1afb06386ede4dd50e.jpg" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="https://files.leadconnectorhq.com/file/6b1703f41e286fd74618389f/05-david-college-zoom-incredible-journey.png"><img src="https://files.leadconnectorhq.com/file/6b1703f41e286fd74618389f/05-david-college-zoom-incredible-journey.png" loading="lazy" alt="David: an incredible journey"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1af3037a82d5ddd921.png"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1af3037a82d5ddd921.png" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1aa5647acc136ae75d.png"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1aa5647acc136ae75d.png" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1acf7bd6509b0fa863.jpg"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1acf7bd6509b0fa863.jpg" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1aa5647acc136ae750.png"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1aa5647acc136ae750.png" loading="lazy" alt="Client message"></div>
+        <div class="pacow-tp__shot" data-full="6a67bd1afb06386ede4dd513.jpg"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_700/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a67bd1afb06386ede4dd513.jpg" loading="lazy" alt="Client message"></div>
+      </div>
+    </section>
+
+    <div class="pacow-tp__end"></div>
+  </div>
+
+  <div class="pacow-tp__lb" id="pacowTpLb">
+    <span class="pacow-tp__lb-nav pacow-tp__lb-prev" id="pacowTpPrev" aria-label="Previous">&#8249;</span>
+    <img id="pacowTpLbImg" src="" alt="Full-size screenshot">
+    <span class="pacow-tp__lb-nav pacow-tp__lb-next" id="pacowTpNext" aria-label="Next">&#8250;</span>
+    <div class="pacow-tp__lb-count" id="pacowTpCount"></div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var base = 'https://images.leadconnectorhq.com/image/f_webp/q_85/r_1600/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/';
+    var lb = document.getElementById('pacowTpLb');
+    var lbImg = document.getElementById('pacowTpLbImg');
+    var count = document.getElementById('pacowTpCount');
+    var shots = Array.prototype.slice.call(document.querySelectorAll('.pacow-tp__shot'));
+    var cur = 0;
+    function src(el){ var f = el.getAttribute('data-full'); return /^https?:/.test(f) ? f : base + f; }
+    function show(i){
+      cur = (i + shots.length) % shots.length;
+      lbImg.src = src(shots[cur]);
+      count.textContent = (cur + 1) + ' / ' + shots.length;
+      [cur + 1, cur - 1].forEach(function(n){ new Image().src = src(shots[(n + shots.length) % shots.length]); });
+    }
+    function open(i){ show(i); lb.classList.add('on'); }
+    function close(){ lb.classList.remove('on'); lbImg.src = ''; }
+    shots.forEach(function(el, i){ el.addEventListener('click', function(){ open(i); }); });
+    document.getElementById('pacowTpPrev').addEventListener('click', function(e){ e.stopPropagation(); show(cur - 1); });
+    document.getElementById('pacowTpNext').addEventListener('click', function(e){ e.stopPropagation(); show(cur + 1); });
+    lbImg.addEventListener('click', function(e){ e.stopPropagation(); });
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', function(e){
+      if(!lb.classList.contains('on')) return;
+      if(e.key === 'Escape') close();
+      if(e.key === 'ArrowLeft') show(cur - 1);
+      if(e.key === 'ArrowRight') show(cur + 1);
+    });
+    var x0 = null;
+    lb.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', function(e){
+      if(x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if(Math.abs(dx) > 40) show(dx < 0 ? cur + 1 : cur - 1);
+    });
+  })();
+</script>

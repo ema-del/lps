@@ -1,0 +1,50 @@
+<!--
+  ============================================================
+  PACOW (BOOKING PAGE) - SECTION: SIMPLE FOOTER (DARK + GRID)
+  Void-black background · faint grid · full-bleed · NO logo · NO CTA.
+  Centered copyright + "made with love" line + legal links.
+  Self-contained.
+  ============================================================
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  .pacow-trft {
+    --pc-purple:#7C3AFF; --pc-bg:#0A0A0F; --pc-white:#FDFBFF;
+    --pc-muted:rgba(253,251,255,0.4);
+    --pc-font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    position:relative; width:100vw; max-width:100vw;
+    margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+    background-color:var(--pc-bg);
+    background-image:linear-gradient(to right,rgba(30,28,42,0.5) 1px,transparent 1px),linear-gradient(to bottom,rgba(30,28,42,0.5) 1px,transparent 1px);
+    background-size:36px 36px;
+    font-family:var(--pc-font); color:var(--pc-white); box-sizing:border-box;
+    padding:40px 24px;
+  }
+  .pacow-trft *,.pacow-trft *::before,.pacow-trft *::after{box-sizing:border-box;}
+  .pacow-trft__inner{
+    position:relative; z-index:1; max-width:1120px; margin:0 auto;
+    display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center;
+  }
+  .pacow-trft__copy{font-size:12.5px; color:var(--pc-muted);}
+  .pacow-trft__made{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--pc-muted); flex-wrap:wrap; justify-content:center;}
+  .pacow-trft__made .heart{color:var(--pc-purple); display:inline-block; animation:pacow-trft-beat 1.6s ease-in-out infinite;}
+  @keyframes pacow-trft-beat{0%,100%{transform:scale(1);}15%{transform:scale(1.25);}30%{transform:scale(1);}45%{transform:scale(1.18);}}
+  .pacow-trft__made a{color:var(--pc-muted); text-decoration:underline;}
+  .pacow-trft__made a:hover{color:var(--pc-white);}
+  .pacow-trft__sep{color:rgba(253,251,255,0.2);}
+  @media (max-width:768px){
+    .pacow-trft{background-size:28px 28px; padding:34px 18px;}
+  }
+</style>
+<section class="pacow-trft">
+  <div class="pacow-trft__inner">
+    <span class="pacow-trft__copy">© 2026 MB Pacow Media. All rights reserved.</span>
+    <span class="pacow-trft__made">
+      Made with <span class="heart">♥</span> for education legends
+      <span class="pacow-trft__sep">·</span>
+      <a href="https://lp.pacowmedia.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a>
+      <span class="pacow-trft__sep">·</span>
+      <a href="https://lp.pacowmedia.com/privacy-policy" target="_blank" rel="noopener">Privacy</a>
+    </span>
+  </div>
+</section>
