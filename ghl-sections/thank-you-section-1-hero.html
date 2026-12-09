@@ -2,17 +2,16 @@
   ============================================================
   PACOW — THANK YOU PAGE (HERO + STEP 1 COMBINED)
   ONE continuous dark void-black grid (no seam) · logo · confetti
-  burst · celebratory headline · thank-you video · next-steps copy ·
-  Step 1 SMS confirmation with bubble visual. Self-contained — single
-  section.
+  burst · celebratory headline · thank-you video (muted autoplay,
+  click for sound) · Step 1 SMS confirmation with bubble visual.
+  Self-contained — single section.
 
-  VIDEO: embedded via Google Drive's iframe-preview URL (the only way
-  to embed a Drive-hosted video directly, since Drive doesn't serve a
-  raw/CDN link). Source: https://drive.google.com/file/d/10cVNXW8WPoORw_0iNyl-W0lx-Zh0Tmt5/view
-  If this ever needs to be swapped for a Wistia/CDN-hosted version
-  instead (more reliable playback, no Drive quota limits), replace the
-  .pacow-ty__video-frame iframe with the same markup pattern used in
-  the other sections' Wistia embeds.
+  VIDEO: hosted in GHL Media Library (direct .mp4 link). To swap it,
+  replace the <video src="..."> URL below.
+  Dec 9: replaced the old Google Drive iframe-embed version of this
+  section with this one (native <video>, muted autoplay + click to
+  unmute, red "important" alert, scroll cue to Step 1). Video src set
+  to vsl-1-x-pacow-media-draft-2.mp4.
   ============================================================
 -->
 <style>
@@ -57,22 +56,74 @@
   }
   .pacow-ty__sub b{color:var(--pc-white); font-weight:700;}
 
-  /* thank-you video (Google Drive embed) */
+  /* thank-you video (muted autoplay, click for sound) */
   .pacow-ty__video{
     position:relative; width:100%; max-width:640px; margin:40px auto 0;
-    border-radius:24px; overflow:hidden;
+    border-radius:24px; overflow:hidden; background:#101019;
     box-shadow:
       0 0 60px rgba(124,58,255,0.5),
       0 0 120px rgba(124,58,255,0.3),
       0 30px 90px rgba(0,0,0,0.45),
       0 0 0 1px rgba(124,58,255,0.25);
   }
-  .pacow-ty__video-frame{position:relative; width:100%; padding-top:56.25%; background:#101019;}
-  .pacow-ty__video-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:none; display:block;}
-  /* Blocks Drive's built-in "open in new window" pop-out icon (top-right of its
-     player chrome) - Drive gives no URL param to remove it, so this intercepts
-     clicks on that corner instead of letting them escape the page. */
-  .pacow-ty__video-guard{position:absolute; top:0; right:0; width:68px; height:50px; z-index:2; background:transparent;}
+  .pacow-ty__video-frame{position:relative; width:100%; aspect-ratio:16/9; background:#101019;}
+  .pacow-ty__video-frame video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
+
+  .pacow-ty__unmute{
+    position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center;
+    background:rgba(10,10,15,0.25); border:none; padding:0; cursor:pointer;
+    font-family:var(--pc-font); transition:opacity .25s ease;
+  }
+  .pacow-ty__unmute-pill{
+    display:inline-flex; align-items:center; gap:12px;
+    padding:14px 22px 14px 16px; border-radius:999px;
+    background:var(--pc-purple); color:#fff; font-size:16px; font-weight:700; letter-spacing:-0.01em;
+    box-shadow:0 0 0 8px rgba(124,58,255,0.25), 0 12px 34px rgba(0,0,0,0.45);
+    animation:pacow-ty-breathe 2s ease-in-out infinite;
+  }
+  .pacow-ty__unmute-pill svg{width:22px; height:22px; fill:#fff; flex:0 0 22px;}
+  @keyframes pacow-ty-breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+  .pacow-ty__unmute:hover .pacow-ty__unmute-pill{animation-play-state:paused; transform:scale(1.06);}
+  .pacow-ty__video.is-unmuted .pacow-ty__unmute{opacity:0; pointer-events:none;}
+
+  /* red "important" notice */
+  .pacow-ty__alert-wrap{text-align:center; margin-top:28px;}
+  .pacow-ty__alert{
+    display:inline-flex; align-items:center; gap:10px; max-width:100%;
+    padding:11px 20px; border-radius:999px;
+    background:rgba(255,59,78,0.12); border:1.5px solid rgba(255,59,78,0.7);
+    color:#FF5A6A; font-size:15px; line-height:1.35; font-weight:700; text-align:left;
+    animation:pacow-ty-alert 2.2s ease-in-out infinite;
+  }
+  .pacow-ty__alert b{color:#fff; font-weight:800;}
+  .pacow-ty__alert-icon{flex:0 0 22px; width:22px; height:22px; border-radius:50%; background:#FF3B4E; color:#fff; font-size:14px; font-weight:900; display:flex; align-items:center; justify-content:center;}
+  @keyframes pacow-ty-alert{0%{box-shadow:0 0 0 0 rgba(255,59,78,.45);}70%{box-shadow:0 0 0 10px rgba(255,59,78,0);}100%{box-shadow:0 0 0 0 rgba(255,59,78,0);}}
+
+  /* video row: side scroll cue + video */
+  .pacow-ty__video-row{position:relative;}
+  .pacow-ty__cue{
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    margin:30px auto 0; text-decoration:none; color:var(--pc-white); cursor:pointer; text-align:center;
+  }
+  .pacow-ty__cue-text{font-size:15px; line-height:1.4; font-weight:700; max-width:260px;}
+  .pacow-ty__cue-text span{color:var(--pc-purple);}
+  .pacow-ty__cue-arrow{
+    width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:rgba(124,58,255,0.15); border:1.5px solid rgba(124,58,255,0.7);
+    animation:pacow-ty-bounce 1.6s ease-in-out infinite;
+  }
+  .pacow-ty__cue-arrow svg{width:22px; height:22px; stroke:#fff; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;}
+  .pacow-ty__cue:hover .pacow-ty__cue-arrow{background:var(--pc-purple);}
+  @keyframes pacow-ty-bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(9px);}}
+
+  /* wide screens: cue sits to the LEFT of the video */
+  @media (min-width:1180px){
+    .pacow-ty__cue{
+      position:absolute; top:50%; right:calc(50% + 320px + 36px); margin:0;
+      transform:translateY(-50%); width:200px;
+    }
+    .pacow-ty__cue-text{font-size:16px; max-width:200px;}
+  }
 
   /* divider spacing between hero and step 1 (no seam — same grid continues) */
   .pacow-ty__step{margin-top:88px; text-align:center;}
@@ -137,6 +188,11 @@
     .pacow-ty__headline{font-size:33px;}
     .pacow-ty__sub{font-size:15px;}
     .pacow-ty__video{margin-top:28px; border-radius:18px;}
+    .pacow-ty__unmute-pill{font-size:14px; padding:11px 18px 11px 13px;}
+    .pacow-ty__unmute-pill svg{width:19px; height:19px; flex-basis:19px;}
+    .pacow-ty__alert{font-size:13px; padding:10px 15px; border-radius:16px;}
+    .pacow-ty__cue{margin-top:24px;}
+    .pacow-ty__cue-text{font-size:14px;}
     .pacow-ty__step{margin-top:64px;}
     .pacow-ty__step-headline{font-size:32px;}
     .pacow-ty__step-sub{font-size:15px; margin-bottom:34px;}
@@ -163,28 +219,40 @@
     <h1 class="pacow-ty__headline">
       Congratulations, your call is <span class="pacow-ty__hl">booked!</span> <span class="pacow-ty__confetti-emoji">🎉</span>
     </h1>
-    <p class="pacow-ty__sub">
-      You've completed the application. Please complete the <b>quick next steps below</b> so we both show up prepared and make the best possible use of your call.
-    </p>
-
-    <!-- Thank-you video (Google Drive embed) -->
-    <div class="pacow-ty__video">
-      <div class="pacow-ty__video-frame">
-        <iframe
-          src="https://drive.google.com/file/d/10cVNXW8WPoORw_0iNyl-W0lx-Zh0Tmt5/preview"
-          title="Thank you message"
-          allow="autoplay"
-          allowfullscreen
-          loading="lazy"></iframe>
-        <div class="pacow-ty__video-guard"></div>
+    <!-- red "important" notice -->
+    <div class="pacow-ty__alert-wrap">
+      <div class="pacow-ty__alert">
+        <span class="pacow-ty__alert-icon">!</span>
+        <span><b>IMPORTANT:</b> This is how you prepare for the call. Go through every step.</span>
       </div>
     </div>
 
+    <!-- Thank-you video (muted autoplay, click for sound) + scroll cue -->
+    <div class="pacow-ty__video-row">
+    <div class="pacow-ty__video" id="pacowTyVideo">
+      <div class="pacow-ty__video-frame">
+        <video src="https://files.leadconnectorhq.com/file/6b1943ea4077572081bc14ad/vsl-1-x-pacow-media-draft-2.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <button class="pacow-ty__unmute" type="button" aria-label="Click to turn on sound">
+          <span class="pacow-ty__unmute-pill">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+            Click to turn on sound
+          </span>
+        </button>
+      </div>
+    </div>
+
+      <!-- scroll cue (left of video on desktop, under it on mobile) -->
+      <a class="pacow-ty__cue" href="#pacowStep1">
+        <span class="pacow-ty__cue-text">Review <span>all the steps</span> below so you're prepared for the call</span>
+        <span class="pacow-ty__cue-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+      </a>
+    </div>
+
     <!-- STEP 1 — same grid continues, no seam -->
-    <div class="pacow-ty__step">
+    <div class="pacow-ty__step" id="pacowStep1">
       <div class="pacow-ty__eyebrow"><span class="pacow-ty__dot"></span><span>Step 1</span></div>
       <h2 class="pacow-ty__step-headline">Confirm your call via <span class="pacow-ty__hl">SMS</span></h2>
-      <p class="pacow-ty__step-sub">In a moment you'll get a text from us. Just reply <b>"YES"</b> to lock in your spot so we both show up to the call.</p>
+      <p class="pacow-ty__step-sub">In a moment you'll get a text from us. Just reply <b>"YES"</b> to confirm your spot so it doesn't go to someone else.</p>
       <div class="pacow-ty__phone">
         <div class="pacow-ty__contact">Pacow Media</div>
         <div class="pacow-ty__bubble pacow-ty__bubble--in">Hey! Reply YES to confirm your booked call with the Pacow team 🎯</div>
@@ -199,6 +267,31 @@
 
 <script>
 (function(){
+  /* muted autoplay -> click restarts from the start with sound */
+  var wrap = document.getElementById('pacowTyVideo');
+  if (wrap) {
+    var v = wrap.querySelector('video');
+    var btn = wrap.querySelector('.pacow-ty__unmute');
+    var p = v.play(); if (p && p.catch) p.catch(function(){});
+    btn.addEventListener('click', function(){
+      v.loop = false;
+      v.currentTime = 0;
+      v.muted = false;
+      v.controls = true;
+      wrap.classList.add('is-unmuted');
+      var pp = v.play(); if (pp && pp.catch) pp.catch(function(){});
+    });
+  }
+
+  /* scroll cue -> smooth scroll to Step 1 */
+  var cue = document.querySelector('.pacow-ty__cue');
+  var step1 = document.getElementById('pacowStep1');
+  if (cue && step1) cue.addEventListener('click', function(e){
+    e.preventDefault();
+    step1.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* confetti */
   var holder = document.getElementById('pacowConfetti');
   if (!holder) return;
   var colors = ['#7C3AFF','#A982FF','#FDFBFF','#5a1fd0','#C9B6FF'];
