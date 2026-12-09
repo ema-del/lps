@@ -24,6 +24,8 @@ Contacts → Lists → New list. Make these 4:
 - [ ] IPS Qualified
 - [ ] IPS No Show
 - [ ] IPS Booked
+- [ ] IPS Replied
+- [ ] IPS Pre-Qualified (never removed, used by Flow 2)
 
 ---
 
@@ -42,7 +44,7 @@ Start from Violet's Zap "Meta Ads Jotform to Textmagic". **Delete "Delay Until" 
    - Phone: the output of step 3
    - First name: First Name
    - Email: Email
-   - List: **IPS New Lead**
+   - Lists: **IPS New Lead** and **IPS Pre-Qualified**
 5. Test with your own number, then turn it on.
 
 ### Zap B: Application → IPS Qualified
@@ -62,7 +64,9 @@ Duplicate Zap B, then change:
 2. **TextMagic → Remove contact from list → IPS New Lead** (find by phone)
 3. They get Violet's long-term email sequence in AC. No texts.
 
-**Pre-Qualified check (only if the survey isn't limited to Pre-Qualified people):** add a hidden field "prequalified" to the survey form, filled from the URL (the opt-in redirect adds `&prequalified=yes` only for Pre-Qualified people). Then add to Zap B's filter: prequalified **exactly matches** "yes".
+**Pre-Qualified check (everyone can reach the survey):** handled in TextMagic, not Zapier.
+- New list **IPS Pre-Qualified**. Zap A adds people to it as well as IPS New Lead. Nothing ever removes them.
+- Flow 2's first step checks that list (see Flow 2).
 
 ### Zap C: Booked → IPS Booked
 1. **Trigger:** Calendly, Invitee Created, event "Free Career Call" (info-lniy)
@@ -98,6 +102,8 @@ Trigger: Contact is added to a list → **IPS New Lead**
 
 ### Flow 2 · IPS Qualified
 Trigger: Contact is added to a list → **IPS Qualified**
+
+**First step, before any wait:** Condition "Contact is in list **IPS Pre-Qualified**". **No → end the Flow.** (Stops people who failed the opt-in but picked "within 30 days".)
 
 | Step | Wait | SMS |
 |---|---|---|
