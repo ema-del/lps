@@ -3,6 +3,12 @@
   Nov 25: booking widget swapped to YzudTE4sCW6gLMQZwaeX (was onANWvEUKrrzjBKeyIpf), added allow="payment".
   Dec 8: booking widget swapped back to onANWvEUKrrzjBKeyIpf (new element id DHchw1HmkFKflHzuU6Xy_1796746724723).
   Dec 9: booking widget swapped back to YzudTE4sCW6gLMQZwaeX (new element id 6756YhhwbxxfAP2Rgl5H_1796818731420).
+  Dec 9: synced headline/stepbar/subhead copy to match the live page (new "$30 a
+  day" / "Ad Lab call" angle, purple underline on "next 5 students"). Booking
+  widget swapped to 7NPxioFxJEtTGHdLoBzx (new element id 6756YhhwbxxfAP2Rgl5H_1796819228683).
+  Also removed a duplicate form_embed.js <script> tag that had been pasted
+  inline right after the iframe - the one at the bottom of the file already
+  loads it once for the page.
 -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -103,6 +109,7 @@
   @media (max-width: 390px) {
     .pacow-hero__headline { font-size: 26px; }
   }
+  .pacow-hero__underline { text-decoration: underline; text-decoration-color: #7C3AFF; text-decoration-thickness: 4px; text-underline-offset: 6px; }
 </style>
 
 <section class="pacow-hero">
@@ -113,21 +120,21 @@
       <img class="pacow-hero__logo-img" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_240/u_https://assets.cdn.filesafe.space/0qwvw0jdwrp2PHxMeBiF/media/6a1f11e6b5bad2bee0178341.png" alt="Pacow" width="auto" height="22" decoding="async" fetchpriority="high" />
       <div class="pacow-hero__stepbar">
         <div class="pacow-hero__stepbar-fill"></div>
-        <span class="pacow-hero__stepbar-label">Step 3 of 3 - Schedule your free Growth Call</span>
+        <span class="pacow-hero__stepbar-label">Step 3 of 3 - Book your Ad Lab call</span>
       </div>
     </div>
 
     <!-- Headline -->
     <h1 class="pacow-hero__headline">
-      You're one step away from building a system to add 10-20+ new students a month
+      Your <span class="pacow-hero__underline">next 5 students</span> from Meta ads, starting at $30 a day
     </h1>
     <p class="pacow-hero__subhead">
-      Please find a time for a call below 👇
+     Pick a time below 👇 Free call. No pressure. If it's not a fit, we'll tell you
     </p>
 
     <!-- Booking widget (GHL iframe) -->
     <div class="pacow-hero__cal">
-      <iframe src="https://links.pacowmedia.com/widget/booking/YzudTE4sCW6gLMQZwaeX" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="6756YhhwbxxfAP2Rgl5H_1796818731420"></iframe>
+      <iframe src="https://links.pacowmedia.com/widget/booking/7NPxioFxJEtTGHdLoBzx" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="6756YhhwbxxfAP2Rgl5H_1796819228683"></iframe>
     </div>
 
   </div>
