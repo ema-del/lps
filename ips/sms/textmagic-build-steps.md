@@ -33,8 +33,10 @@ Contacts → Lists → New list. Make these 4:
 Start from Violet's Zap "Meta Ads Jotform to Textmagic". **Delete "Delay Until" and "Send SMS".**
 
 1. **Trigger:** JotForm, New Submission, form **262984250929368** (the /access opt-in)
-2. **Filter** (add between 1 and 2), only continue if:
-   - "Are you ready to invest in it?" **does not contain** "only looking for free info"
+2. **Filter** (add between 1 and 2), only continue if **both**:
+   - "How well do you know the sleep consultant career?" **(Text) Exactly matches** "I know what it is"
+     (use Exactly matches: "I don't really know what it is" also *contains* "know what it is")
+   - **AND** "Are you OK with that investment?" **(Text) Contains** "Yes, I'm OK"
 3. **Formatter → Text → Default value / compose phone:** `+1{{Area Code}}{{Phone Number}}` (no spaces or dashes)
 4. **TextMagic → Create Contact**
    - Phone: the output of step 3
@@ -47,11 +49,20 @@ Start from Violet's Zap "Meta Ads Jotform to Textmagic". **Delete "Delay Until" 
 Copy Zap A (⋮ → Duplicate), then change:
 
 1. **Trigger:** JotForm, New Submission, form **262803770587365** (the /training application)
-2. **Filter:** only continue if the new disqualifier question **does not contain** the ❌ answer (e.g. "I don't have a way"). Copy the exact wording from JotForm.
+2. **Filter:** only continue if "When do you want to get certified?" **(Text) Contains** "Within the next 30 days"
+   - The survey only counts for Pre-Qualified people. If people who failed the opt-in can also reach the survey, add a second condition (see "Pre-Qualified check" below).
 3. Phone formatter: same as Zap A (this form calls the field "Phone Number")
 4. **TextMagic → Create Contact** (or **Update Contact** if they already exist from the opt-in)
    - List: **IPS Qualified**
    - If the action lets you replace lists, set it to IPS Qualified only, so they leave IPS New Lead
+
+### Zap B2: Survey "not yet" → stop texts
+Duplicate Zap B, then change:
+1. **Filter:** "When do you want to get certified?" **does not contain** "Within the next 30 days"
+2. **TextMagic → Remove contact from list → IPS New Lead** (find by phone)
+3. They get Violet's long-term email sequence in AC. No texts.
+
+**Pre-Qualified check (only if the survey isn't limited to Pre-Qualified people):** add a hidden field "prequalified" to the survey form, filled from the URL (the opt-in redirect adds `&prequalified=yes` only for Pre-Qualified people). Then add to Zap B's filter: prequalified **exactly matches** "yes".
 
 ### Zap C: Booked → IPS Booked
 1. **Trigger:** Calendly, Invitee Created, event "Free Career Call" (info-lniy)
@@ -113,9 +124,11 @@ Trigger: Contact is added to a list → **IPS No Show**
 
 - [ ] Opt in on /access with your phone → SMS 1 arrives in about 5 min
 - [ ] Reply "hi" → you're moved to Path X, and **no** SMS 2 arrives
-- [ ] Fill the /training application with a qualifying answer → Qualified SMS 1 arrives
+- [ ] Fill the survey with "Within the next 30 days" → Qualified SMS 1 arrives
 - [ ] Book a test call → **check that no more Qualified texts arrive.** If they still come, add a condition before each SMS in Flow 2: "Contact is NOT in list IPS Booked" (if TextMagic has it), or tell me and we'll find another way
-- [ ] Pick a disqualifying answer → no text at all
+- [ ] Opt in with "I don't really know what it is" → no text at all
+- [ ] Opt in with "No, I'm only looking for free or low-cost info" → no text at all
+- [ ] Survey with "1 to 3 months" → no Qualified text, New Lead texts stop
 - [ ] Turn off the old ActiveCampaign SMS steps once all of this works
 
 ---
@@ -128,7 +141,7 @@ Same rules as GHL. Once someone replies or moves to the next step, the old texts
 |---|---|---|
 | They reply to any SMS | The rest of that Flow | "Wait for reply & split" Path X ends the Flow |
 | They fill the application (qualified) | Flow 1 (New Lead) | Zap B removes them from IPS New Lead |
-| They fill the application (disqualified) | Flow 1 | Zap B2: same trigger, opposite filter, remove from IPS New Lead (Violet's AC sequence takes over) |
+| Survey says "1 to 3 months" or "just exploring" | Flow 1 | Zap B2 removes them from IPS New Lead (Violet's AC long-term sequence takes over) |
 | They book a call | Flows 1 and 2 | Zap C removes them from IPS New Lead and IPS Qualified, adds IPS Booked |
 | They no-show | Nothing old is running | Zap D moves them to IPS No Show |
 | They rebook after a no-show | Flow 3 | Zap C also removes them from IPS No Show |
