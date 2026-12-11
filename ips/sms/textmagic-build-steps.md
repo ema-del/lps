@@ -8,8 +8,8 @@ Before you start, have open: TextMagic, Zapier, JotForm, Calendly.
 
 - [x] Part 1 · Lists made
 - [x] Part 2 · Zaps updated (AC + Calendly changes now update the TextMagic lists)
-- [ ] **BLOCKED:** TextMagic number not verified yet
-- [ ] Part 3 · Flows 1–3 (about 10 min, once the number is verified)
+- [x] TextMagic number verified
+- [ ] Part 3 · Flows 1–3 (in progress: Flow 2 built with the Booked check + pre-qualified check)
 - [ ] Part 4 · Test (about 10 min)
 - [ ] Turn off the old AC SMS steps
 - [ ] Relaunch ads
@@ -18,7 +18,7 @@ Before you start, have open: TextMagic, Zapier, JotForm, Calendly.
 
 ## PART 1 · TextMagic lists (3 min)
 
-Contacts → Lists → New list. Make these 4:
+Contacts → Lists → New list. Make these:
 
 - [ ] IPS New Lead
 - [ ] IPS Qualified
